@@ -749,7 +749,7 @@ fsRouter.post("/get", async (c) => {
         sign,
         thumb: (item as any).thumb || "",
         type: item.type ?? 0,
-        raw_url: rawUrlWithSign,
+        raw_url: rawUrlWithSign && rawUrlWithSign.startsWith("/") ? `${new URL(c.req.url).origin}${rawUrlWithSign}` : rawUrlWithSign,
         readme: getReadme(meta, reqPath),
         header: getHeader(meta, reqPath),
         provider,
