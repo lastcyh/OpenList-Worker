@@ -86,7 +86,11 @@ const cdnHtmlCache = new Map<string, { html: string; ts: number }>()
 
 /** 读取 ASSET_URLS 原文（env 优先，便于本地/Node 环境回退 process.env）。 */
 function rawAssetUrls(env: any): string {
-  return String(env?.ASSET_URLS || process.env?.ASSET_URLS || "")
+  return String(
+    env?.ASSET_URLS ||
+      (typeof process !== "undefined" ? process.env?.ASSET_URLS : "") ||
+      "",
+  )
 }
 
 /**
